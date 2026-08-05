@@ -1,0 +1,49 @@
+Day 1 — Dataset Exploration & EDA
+What I did
+Understood the overall structure of the RSNA Knee Abnormality Detection competition.
+Explored train.csv:
+4,407 studies
+12 target abnormalities
+Radiology Report column
+Investigated label availability:
+Only 58 studies have explicit labels
+4,349 studies have missing labels
+Identified the class distribution for all 12 abnormalities.
+Analyzed radiology reports:
+Reports available for all 4,407 studies
+4,276 unique reports
+131 duplicate reports
+Reports can be multilingual.
+Explored train_series.csv:
+24,371 MRI series
+Average ≈ 5.53 series per study
+Median = 5
+Range = 3–14
+Analyzed anatomical planes:
+Sagittal → 9,864 (40.5%)
+Coronal → 8,609 (35.3%)
+Axial → 5,898 (24.2%)
+Analyzed MRI sequence metadata:
+Fluid-sensitive = 1 → 14,010 (57.5%)
+Fluid-sensitive = 0 → 10,361 (42.5%)
+Discovered that:
+Fluid_Sensitive == Fat_Suppression for all 24,371 series
+Therefore these two metadata columns contain identical information in this dataset.
+Key Research Insight
+
+The biggest challenge isn't simply image classification.
+
+4,407 total studies
+        ↓
+only 58 explicitly labelled
+        ↓
+4,349 studies without explicit labels
+        ↓
+but radiology reports are available
+
+This suggests that weak supervision / report-based label extraction / multimodal learning could become important later.
+
+Day 1 Conclusion
+
+Completed CSV-level and metadata-level EDA. Understood the study → series → DICOM hierarchy, label sparsity, class distribution, report availability, MRI plane distribution, and sequence metadata.
+https://www.kaggle.com/code/sakshamyadav9/notebooke815452acd
