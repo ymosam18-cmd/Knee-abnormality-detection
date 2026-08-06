@@ -1,0 +1,38 @@
+DAY#2 
+I praticed for the data_validation.py and the  label_validation
+import pandas as pd 
+
+train = pd.read_csv("/kaggle/input/rsna-knee-abnormality-detection/train.csv")
+train_series = pd.read_csv("/kaggle/input/rsna-knee-abnormality-detection/train_series.csv")
+
+print(train.shape)
+print(train_series.shape)
+
+train['StudyInstanceUID'].duplicated().sum()
+train_series['SeriesInstanceUID'].duplicated().sum()
+
+# now we will have missing ids
+train["StudyInstanceUID"].isna().sum()
+train_series["SeriesInstanceUID"].isna().sum()
+
+study_ids = set(train["StudyInstanceUID"])
+
+series_study_ids = set(
+    train_series["StudyInstanceUID"]
+)
+
+orphan = series_study_ids - study_ids
+labels = [
+    "ACL",
+    "MCL",
+    "Medial Meniscus",
+    "Lateral Meniscus",
+    "Medial OA",
+    "Lateral OA",
+    "PF OA",
+    "Effusion",
+    "Synovitis",
+    "Baker's",
+    "Contusion",
+    "Fracture"
+]
