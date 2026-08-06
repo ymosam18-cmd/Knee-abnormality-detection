@@ -36,3 +36,9 @@ labels = [
     "Contusion",
     "Fracture"
 ]
+# now we will have the labels validation
+
+labels_mask = train[labels].isna()
+
+# for the 4407 studies, are all 12 labels present?
+train[labels].notna().all(axis=1).sum()
